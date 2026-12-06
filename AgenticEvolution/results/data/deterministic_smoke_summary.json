@@ -1,0 +1,79 @@
+{
+  "per_run": [
+    {
+      "run": 0,
+      "baseline_across_scenarios": {
+        "n": 2,
+        "mean": 0.8333333333333334,
+        "sd": 0.0
+      },
+      "evolved_across_scenarios": {
+        "n": 2,
+        "mean": 0.8333333333333334,
+        "sd": 0.0
+      },
+      "paired_difference_across_scenarios": {
+        "n": 2,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    }
+  ],
+  "baseline_run_means": {
+    "n": 1,
+    "mean": 0.8333333333333334,
+    "sd": null
+  },
+  "evolved_run_means": {
+    "n": 1,
+    "mean": 0.8333333333333334,
+    "sd": null
+  },
+  "paired_difference_run_means": {
+    "n": 1,
+    "mean": 0.0,
+    "sd": null
+  },
+  "interpretation": "SDs within runs describe task variation. SD of run means describes independent searches; repeated tasks are not independent searches. No significance test performed.",
+  "mode": "deterministic",
+  "profile": "smoke",
+  "independent_searches": 1,
+  "held_out_tasks_per_search": 2,
+  "search_cost": {
+    "messages": 120,
+    "message_bytes": 16659,
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "token_unknown_calls": 0,
+    "failures": 0,
+    "elapsed_seconds": 0.0025463749771006405,
+    "simulations": 5
+  },
+  "held_out_cost": {
+    "messages": 96,
+    "message_bytes": 13200,
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "token_unknown_calls": 0,
+    "failures": 0,
+    "elapsed_seconds": 0.001811293070204556,
+    "simulations": 4
+  },
+  "full_reconstruction": {
+    "baseline": {
+      "achieved_at_any_iteration": 0,
+      "complete_at_final_iteration": 0,
+      "not_achieved": 2,
+      "note": "Null first_complete_iteration is a censored non-completion, not zero rounds."
+    },
+    "evolved": {
+      "achieved_at_any_iteration": 0,
+      "complete_at_final_iteration": 0,
+      "not_achieved": 2,
+      "note": "Null first_complete_iteration is a censored non-completion, not zero rounds."
+    }
+  },
+  "wall_seconds": 0.013219207990914583
+}

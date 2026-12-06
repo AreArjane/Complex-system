@@ -1,0 +1,101 @@
+{
+  "verified_utc": "2026-12-06T22:43:58.765906+00:00",
+  "scope": "Review-driven implementation fixes",
+  "unit_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "discovered": 41,
+    "passed": 40,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "skips": [
+      "Set OLLAMA_INTEGRATION=1 for actual local inference"
+    ]
+  },
+  "primary_experiment_audit": {
+    "prefix": "llm_repeated_pilot",
+    "status": "passed",
+    "simulations_checked": 51,
+    "candidate_evaluations_replayed": 15,
+    "held_out_budget_checks": 18,
+    "source_archive_files_verified": 17,
+    "new_llm_calls": 0
+  },
+  "source_sha256": {
+    "agents/__init__.py": "b646d446f4f9c21a0cca92c529e48f21ad065817315241409a775a25a8971c37",
+    "agents/agent.py": "6528507ce632eff1c556a459b657c7258ada5c4ab90e934b8a7fc27d0b4bd46b",
+    "agents/llm.py": "17d38d52a2045c476c067eb51531151a3fddc3d574d2710745831a837bb25f45",
+    "analysis/__init__.py": "14135054824ae00f26056a2d0a1046b89894ca75179d4a1063e84cbfbd74652c",
+    "analysis/audit.py": "3fa931570d539e0d83bb335dd3aa9229a853bb428eb69810ab3b1eac9092cd0f",
+    "analysis/experiment.py": "63c0ba3be6b9bf9461eb5128156695cf2134b4c2a1a6095fa55d8f6ad2d35b04",
+    "analysis/metrics.py": "e94de6198f1c3aa2a820c4e25c102575681e9891eba78efff1b7a7135eb5876d",
+    "analysis/visualization.py": "4cbf424d4878ae13cfaec6e15cce00eee5ec1105a7e2971c67ab3dd851a05155",
+    "config.py": "6d31f3c5a3efd158c683c9616be2d5bf992ec2222788e4642313f62341a1efdb",
+    "core/__init__.py": "fc0520250d7bdea5d60df70c90232171ebdf6bb3fc86b3bd11f1c651fb4781bd",
+    "core/network.py": "488bdf6f1419cd26c552eead598320fed669b18c29986fc9756860a63721af66",
+    "core/simulation.py": "f9a381faab10af55543cf512a1ce5634f4cc1c8c12ecc20e98c70ba3c77b9593",
+    "core/task.py": "801ee103e1c829d0599c4cc7e394b7e0706c4829b837d36cd4db69bcd7ed4fcc",
+    "evolution/__init__.py": "a9d6b772ab581713f39c31d368a82ddc334c52e7fff792a70c07648e6b3de0d0",
+    "evolution/algorithm.py": "11cde63ad7dd097f25a55002359a569cabae30621f5bc18c300aeef95eb66980",
+    "evolution/fitness.py": "b43c4183034e301c203e240de30b197f5e342699de7314bec119d6b532a800f1",
+    "evolution/individual.py": "57e6e244c0991d83e7c5ff1a6ddf5b3d0bc87a94b07dcac6b8346f27e6ba3cef",
+    "main.py": "5ea634860f304db1648e38edd916e9d76c5435104121e4bf2caf5eff83a15e7c",
+    "tests/test_agent.py": "ea93bdb90e4d318ea69038a712f9b60f8abbb712f6a40ee3fb5deaa8532f7b3b",
+    "tests/test_evolution.py": "e41750a9bf2445cb05630b97fda9cc830a28cfcc93e42afda5874d72703f476f",
+    "tests/test_fitness.py": "bcc23c193cc67778dd4b5bb7855cfea8a2c75b1dcbaac089d86b855b850f32a0",
+    "tests/test_network.py": "e65d72f0a0b391ce666f45485cf6a0afacf16e3c1fe91a4e8ac6e079720d20e6",
+    "tests/test_simulation.py": "61bfc61869c3329fdcea45410e68ada0109a0d7c7b9b765d3deef1c5c0d3d372"
+  },
+  "elapsed_seconds": 0.221503208973445,
+  "historical_integration": "The real Ollama integration passed in the original verification. It was not rerun for these logging/provenance/reporting changes; tests keep actual inference explicitly opt-in.",
+  "remaining_scientific_limits": [
+    "Original pilot has three searches and three shared held-out tasks.",
+    "Historical logs omit direct memory snapshots; only future runs contain them.",
+    "No new evidence that evolution consistently improves accuracy; no significance test."
+  ],
+  "final_source_sha256": {
+    "agents/__init__.py": "b646d446f4f9c21a0cca92c529e48f21ad065817315241409a775a25a8971c37",
+    "agents/agent.py": "6528507ce632eff1c556a459b657c7258ada5c4ab90e934b8a7fc27d0b4bd46b",
+    "agents/llm.py": "17d38d52a2045c476c067eb51531151a3fddc3d574d2710745831a837bb25f45",
+    "analysis/__init__.py": "14135054824ae00f26056a2d0a1046b89894ca75179d4a1063e84cbfbd74652c",
+    "analysis/audit.py": "3fa931570d539e0d83bb335dd3aa9229a853bb428eb69810ab3b1eac9092cd0f",
+    "analysis/experiment.py": "63c0ba3be6b9bf9461eb5128156695cf2134b4c2a1a6095fa55d8f6ad2d35b04",
+    "analysis/metrics.py": "e94de6198f1c3aa2a820c4e25c102575681e9891eba78efff1b7a7135eb5876d",
+    "analysis/visualization.py": "4cbf424d4878ae13cfaec6e15cce00eee5ec1105a7e2971c67ab3dd851a05155",
+    "config.py": "6d31f3c5a3efd158c683c9616be2d5bf992ec2222788e4642313f62341a1efdb",
+    "core/__init__.py": "fc0520250d7bdea5d60df70c90232171ebdf6bb3fc86b3bd11f1c651fb4781bd",
+    "core/network.py": "488bdf6f1419cd26c552eead598320fed669b18c29986fc9756860a63721af66",
+    "core/simulation.py": "f9a381faab10af55543cf512a1ce5634f4cc1c8c12ecc20e98c70ba3c77b9593",
+    "core/task.py": "801ee103e1c829d0599c4cc7e394b7e0706c4829b837d36cd4db69bcd7ed4fcc",
+    "evolution/__init__.py": "a9d6b772ab581713f39c31d368a82ddc334c52e7fff792a70c07648e6b3de0d0",
+    "evolution/algorithm.py": "11cde63ad7dd097f25a55002359a569cabae30621f5bc18c300aeef95eb66980",
+    "evolution/fitness.py": "b43c4183034e301c203e240de30b197f5e342699de7314bec119d6b532a800f1",
+    "evolution/individual.py": "57e6e244c0991d83e7c5ff1a6ddf5b3d0bc87a94b07dcac6b8346f27e6ba3cef",
+    "main.py": "5fc1b6e062b5f4b68ef3d120860314e9adbff7fc3c5c412427eb2df8fe269277",
+    "tests/test_agent.py": "ea93bdb90e4d318ea69038a712f9b60f8abbb712f6a40ee3fb5deaa8532f7b3b",
+    "tests/test_evolution.py": "e41750a9bf2445cb05630b97fda9cc830a28cfcc93e42afda5874d72703f476f",
+    "tests/test_fitness.py": "bcc23c193cc67778dd4b5bb7855cfea8a2c75b1dcbaac089d86b855b850f32a0",
+    "tests/test_network.py": "e65d72f0a0b391ce666f45485cf6a0afacf16e3c1fe91a4e8ac6e079720d20e6",
+    "tests/test_simulation.py": "61bfc61869c3329fdcea45410e68ada0109a0d7c7b9b765d3deef1c5c0d3d372"
+  },
+  "deterministic_cli_smoke": {
+    "passed": true,
+    "full_knowledge_and_memory_trace_saved": true,
+    "console_omits_memory_payload": true,
+    "new_llm_calls": 0
+  },
+  "changes_verified": [
+    "Explicit project-only source manifest excludes virtual environments",
+    "New experiments automatically archive hash-verified launch code",
+    "Recorded-state audit replays candidate choices and rejects altered CSV/topologies/source",
+    "Incorrect and missing rates are summarised by task and independent run",
+    "Raw state logs include isolated private-memory snapshots",
+    "Search CSV preserves edge_list separately from edge count"
+  ],
+  "derived_outputs": [
+    "llm_repeated_pilot_audit.json",
+    "llm_repeated_pilot_condition_metrics.csv",
+    "my_repeated_pilot_audit.json",
+    "my_repeated_pilot_condition_metrics.csv"
+  ]
+}

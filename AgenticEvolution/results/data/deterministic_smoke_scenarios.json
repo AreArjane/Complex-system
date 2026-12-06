@@ -1,0 +1,73 @@
+{
+  "held_out": [
+    {
+      "scenario_id": "held-out-000",
+      "seed": 1845493184,
+      "truth": {
+        "destination": "Halden",
+        "departure_day": "Thursday",
+        "transport": "Tram",
+        "departure_time": "10:45",
+        "platform": "2",
+        "reference_code": "U4786"
+      },
+      "assignments": [
+        "departure_time",
+        "departure_day",
+        "destination",
+        "transport",
+        "platform",
+        "reference_code"
+      ]
+    },
+    {
+      "scenario_id": "held-out-001",
+      "seed": 1656563848,
+      "truth": {
+        "destination": "Halden",
+        "departure_day": "Friday",
+        "transport": "Ferry",
+        "departure_time": "15:15",
+        "platform": "1",
+        "reference_code": "S6791"
+      },
+      "assignments": [
+        "departure_time",
+        "transport",
+        "destination",
+        "reference_code",
+        "platform",
+        "departure_day"
+      ]
+    }
+  ],
+  "search": [
+    {
+      "run": 0,
+      "search_seed": 1658970725,
+      "evolution_seed": 2165685251,
+      "scenarios": [
+        {
+          "scenario_id": "search-0-000",
+          "seed": 875914186,
+          "truth": {
+            "destination": "Halden",
+            "departure_day": "Thursday",
+            "transport": "Ferry",
+            "departure_time": "12:00",
+            "platform": "11",
+            "reference_code": "P5409"
+          },
+          "assignments": [
+            "reference_code",
+            "platform",
+            "departure_day",
+            "transport",
+            "departure_time",
+            "destination"
+          ]
+        }
+      ]
+    }
+  ]
+}
