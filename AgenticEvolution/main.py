@@ -39,6 +39,7 @@ def main():
     if args.dry_run:
         print(json.dumps({"config": config.to_dict(), "experiment_cost": config.cost_estimate()}, indent=2))
         return
+    (PROJECT_ROOT / "results/data").mkdir(parents=True, exist_ok=True)
     if args.mode == "experiment":
         run_experiment(config, args.agent_mode, args.profile, args.output_prefix, args.deterministic_reference)
     elif args.mode == "evolve":
@@ -60,7 +61,13 @@ def main():
         if args.topology_file:
             # Evolved: load a previously selected graph for the visualiser's topology switch.
             saved = json.loads(args.topology_file.read_text())
-            edges = saved["edges"] if "edges" in saved else saved["runs"][0]["edges"]
+            if "edges" in saved:
+                edges = saved["edges"]
+            else:
+                # Same display rule as the figures: the first selected graph that differs from the ring.
+                ring = AgentNetwork().get_edges()
+                edges = next((run["edges"] for run in saved["runs"]
+                              if AgentNetwork(run["edges"]).get_edges() != ring), saved["runs"][0]["edges"])
         interactive_simulation(config, generate_scenarios(1, config.random_seed, "interactive")[0], edges)
     else:
         client = LLMClient(config) if args.mode == "llm" else None
