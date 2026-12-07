@@ -1,0 +1,147 @@
+{
+  "held_out": [
+    {
+      "scenario_id": "held-out-000",
+      "seed": 1885795683,
+      "truth": {
+        "destination": "Moss",
+        "departure_day": "Wednesday",
+        "transport": "Bus",
+        "departure_time": "12:00",
+        "platform": "11",
+        "reference_code": "R1242"
+      },
+      "assignments": [
+        "destination",
+        "transport",
+        "departure_day",
+        "platform",
+        "reference_code",
+        "departure_time"
+      ]
+    },
+    {
+      "scenario_id": "held-out-001",
+      "seed": 839856947,
+      "truth": {
+        "destination": "Trondheim",
+        "departure_day": "Friday",
+        "transport": "Ferry",
+        "departure_time": "15:45",
+        "platform": "11",
+        "reference_code": "V1589"
+      },
+      "assignments": [
+        "departure_time",
+        "destination",
+        "transport",
+        "departure_day",
+        "reference_code",
+        "platform"
+      ]
+    },
+    {
+      "scenario_id": "held-out-002",
+      "seed": 654784548,
+      "truth": {
+        "destination": "Halden",
+        "departure_day": "Thursday",
+        "transport": "Tram",
+        "departure_time": "07:15",
+        "platform": "1",
+        "reference_code": "N8027"
+      },
+      "assignments": [
+        "destination",
+        "departure_day",
+        "reference_code",
+        "transport",
+        "departure_time",
+        "platform"
+      ]
+    }
+  ],
+  "search": [
+    {
+      "run": 0,
+      "search_seed": 2419279976,
+      "evolution_seed": 1054005279,
+      "scenarios": [
+        {
+          "scenario_id": "search-0-000",
+          "seed": 963167832,
+          "truth": {
+            "destination": "Halden",
+            "departure_day": "Monday",
+            "transport": "Train",
+            "departure_time": "14:00",
+            "platform": "3",
+            "reference_code": "T7687"
+          },
+          "assignments": [
+            "reference_code",
+            "departure_day",
+            "departure_time",
+            "transport",
+            "destination",
+            "platform"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "search_seed": 2997899945,
+      "evolution_seed": 2201502566,
+      "scenarios": [
+        {
+          "scenario_id": "search-1-000",
+          "seed": 767040488,
+          "truth": {
+            "destination": "Halden",
+            "departure_day": "Monday",
+            "transport": "Bus",
+            "departure_time": "09:00",
+            "platform": "6",
+            "reference_code": "Z1223"
+          },
+          "assignments": [
+            "transport",
+            "destination",
+            "departure_time",
+            "reference_code",
+            "departure_day",
+            "platform"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "search_seed": 2103796677,
+      "evolution_seed": 2701864170,
+      "scenarios": [
+        {
+          "scenario_id": "search-2-000",
+          "seed": 654476377,
+          "truth": {
+            "destination": "Moss",
+            "departure_day": "Monday",
+            "transport": "Bus",
+            "departure_time": "09:45",
+            "platform": "2",
+            "reference_code": "Y2048"
+          },
+          "assignments": [
+            "platform",
+            "departure_time",
+            "departure_day",
+            "destination",
+            "reference_code",
+            "transport"
+          ]
+        }
+      ]
+    }
+  ]
+}

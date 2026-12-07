@@ -1,0 +1,147 @@
+{
+  "held_out": [
+    {
+      "scenario_id": "held-out-000",
+      "seed": 1404762183,
+      "truth": {
+        "destination": "Bergen",
+        "departure_day": "Tuesday",
+        "transport": "Ferry",
+        "departure_time": "10:00",
+        "platform": "12",
+        "reference_code": "V9269"
+      },
+      "assignments": [
+        "platform",
+        "departure_day",
+        "reference_code",
+        "destination",
+        "transport",
+        "departure_time"
+      ]
+    },
+    {
+      "scenario_id": "held-out-001",
+      "seed": 324386505,
+      "truth": {
+        "destination": "Moss",
+        "departure_day": "Tuesday",
+        "transport": "Bus",
+        "departure_time": "07:15",
+        "platform": "10",
+        "reference_code": "T9555"
+      },
+      "assignments": [
+        "reference_code",
+        "platform",
+        "departure_time",
+        "departure_day",
+        "destination",
+        "transport"
+      ]
+    },
+    {
+      "scenario_id": "held-out-002",
+      "seed": 1543746025,
+      "truth": {
+        "destination": "Moss",
+        "departure_day": "Tuesday",
+        "transport": "Tram",
+        "departure_time": "14:15",
+        "platform": "8",
+        "reference_code": "E2232"
+      },
+      "assignments": [
+        "transport",
+        "departure_time",
+        "reference_code",
+        "destination",
+        "departure_day",
+        "platform"
+      ]
+    }
+  ],
+  "search": [
+    {
+      "run": 0,
+      "search_seed": 619846107,
+      "evolution_seed": 4067149523,
+      "scenarios": [
+        {
+          "scenario_id": "search-0-000",
+          "seed": 702370596,
+          "truth": {
+            "destination": "Oslo",
+            "departure_day": "Tuesday",
+            "transport": "Tram",
+            "departure_time": "11:00",
+            "platform": "6",
+            "reference_code": "D9099"
+          },
+          "assignments": [
+            "departure_day",
+            "destination",
+            "transport",
+            "reference_code",
+            "departure_time",
+            "platform"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "search_seed": 1731932895,
+      "evolution_seed": 3409850396,
+      "scenarios": [
+        {
+          "scenario_id": "search-1-000",
+          "seed": 1168481367,
+          "truth": {
+            "destination": "Halden",
+            "departure_day": "Thursday",
+            "transport": "Train",
+            "departure_time": "10:45",
+            "platform": "4",
+            "reference_code": "Q2780"
+          },
+          "assignments": [
+            "platform",
+            "departure_time",
+            "reference_code",
+            "transport",
+            "departure_day",
+            "destination"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "search_seed": 1750306925,
+      "evolution_seed": 366454944,
+      "scenarios": [
+        {
+          "scenario_id": "search-2-000",
+          "seed": 901526701,
+          "truth": {
+            "destination": "Trondheim",
+            "departure_day": "Wednesday",
+            "transport": "Train",
+            "departure_time": "16:30",
+            "platform": "10",
+            "reference_code": "A6164"
+          },
+          "assignments": [
+            "platform",
+            "departure_time",
+            "transport",
+            "departure_day",
+            "reference_code",
+            "destination"
+          ]
+        }
+      ]
+    }
+  ]
+}
