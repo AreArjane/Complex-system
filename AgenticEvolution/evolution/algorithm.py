@@ -16,10 +16,12 @@ class EvolutionaryAlgorithm:
         self.candidate_evaluations = 0
 
     def initialize_population(self):
+        # Baseline (fixed ring): include the same ring as the first candidate, so the search can retain it.
         ring = AgentNetwork()
         self.population = [Individual(ring.get_edges())]
         seen = {ring.get_edges()}
-        # Each candidate starts independently from the ring and receives 1-9 random one-edge rewires.
+        # External: The project initialises each alternative with 1–9 random one-edge rewires
+        # from the ring and keeps distinct edge lists. The course covers population variation generally.
         attempts = 0
         while len(self.population) < self.config.population_size:
             candidate = ring.copy()
@@ -35,6 +37,7 @@ class EvolutionaryAlgorithm:
         self.candidate_evaluations = 0
 
     def evaluate_population(self):
+        # Curriculum: Lecture 7 uses measured fitness to compare individuals in a population.
         for individual in self.population:
             if individual.fitness is None:
                 individual.fitness = self.evaluator.evaluate(individual.network())
@@ -43,6 +46,9 @@ class EvolutionaryAlgorithm:
 
     def selection_probabilities(self) -> np.ndarray:
         """Ranks 1..P, with average ranks for ties; no candidate has zero weight."""
+        # Curriculum: Lecture 7 covers fitness-based selection.
+        # External: The project assigns tied candidates their average rank and normalises ranks
+        # into sampling probabilities. The supplied synthesis describes selection in general.
         values = np.asarray([individual.fitness for individual in self.population], dtype=float)
         if not np.isfinite(values).all():
             raise ValueError("Evaluate population before selection")
@@ -55,16 +61,20 @@ class EvolutionaryAlgorithm:
         return self.population[index]
 
     def mutate(self, parent: Individual) -> Individual:
+        # Curriculum: Lecture 7 covers inheritance and mutation. The child rewires a copy of the parent graph.
         child_network = parent.network().rewire(self.rng)
         return Individual(child_network.get_edges())
 
     def next_generation(self):
+        # Curriculum: Lecture 7 covers elitism. Keep the best scored candidate and sample parents for the rest.
         elite = max(self.population, key=lambda individual: individual.fitness).clone()
         offspring = [self.mutate(self.select_parent())
                      for _ in range(self.config.population_size - self.config.elite_size)]
         self.population = [elite, *offspring]
 
     def _record(self, generation: int):
+        # Curriculum: Lecture 7 covers population diversity.
+        # External: The project measures it as the fraction of distinct labelled edge lists.
         fitness = [individual.fitness for individual in self.population]
         self.history.append({"generation": generation, "population_fitness": fitness,
                              "best_fitness": max(fitness), "average_fitness": float(np.mean(fitness)),
@@ -75,10 +85,12 @@ class EvolutionaryAlgorithm:
                                             for individual in self.population]})
 
     def run(self) -> Individual:
+        # Curriculum: Lecture 7's population → fitness → selection → variation cycle.
         self.initialize_population()
         for generation in range(self.config.generations):
             self.evaluate_population()
             self._record(generation)
             if generation + 1 < self.config.generations:
                 self.next_generation()
+        # Evolved: select the highest-fitness graph from the search. Its edges can match the ring.
         return max(self.population, key=lambda individual: individual.fitness).clone()

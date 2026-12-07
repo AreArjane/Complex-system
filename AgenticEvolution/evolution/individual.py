@@ -8,6 +8,8 @@ from core.network import AgentNetwork
 class Individual:
     """Canonical edge-list genotype, reconstructed as the communication phenotype."""
 
+    # Curriculum: Lecture 7 distinguishes the inherited genotype from its phenotype.
+
     genotype: tuple[tuple[int, int], ...]
     fitness: float | None = None
     evaluation_id: int | None = None

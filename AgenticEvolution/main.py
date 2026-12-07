@@ -47,6 +47,7 @@ def main():
         scenarios = generate_scenarios(config.fitness_scenarios, config.random_seed, "standalone-search")
         evaluator = FitnessEvaluator(scenarios, config, args.agent_mode, client)
         algorithm = EvolutionaryAlgorithm(config, evaluator, config.random_seed)
+        # Evolved: standalone search saves the selected network's edge list for reuse.
         best = algorithm.run()
         destination = PROJECT_ROOT / "results/data" / f"{args.agent_mode}_evolution_seed{config.random_seed}.json"
         write_json(destination, {"metadata": metadata | {"status": "complete"}, "edges": best.genotype,
@@ -57,12 +58,14 @@ def main():
         from analysis.visualization import interactive_simulation
         edges = None
         if args.topology_file:
+            # Evolved: load a previously selected graph for the visualiser's topology switch.
             saved = json.loads(args.topology_file.read_text())
             edges = saved["edges"] if "edges" in saved else saved["runs"][0]["edges"]
         interactive_simulation(config, generate_scenarios(1, config.random_seed, "interactive")[0], edges)
     else:
         client = LLMClient(config) if args.mode == "llm" else None
         metadata = reproducibility_metadata(config, args.mode, args.profile, client)
+        # Baseline (fixed ring): the single deterministic and LLM modes both run the ring.
         result = Simulation(AgentNetwork(), generate_scenarios(1, config.random_seed, "single")[0], config, args.mode, client).run()
         destination = PROJECT_ROOT / "results/data" / f"{args.mode}_simulation_seed{config.random_seed}.json"
         write_json(destination, {"metadata": metadata | {"status": "complete"}, "result": result})

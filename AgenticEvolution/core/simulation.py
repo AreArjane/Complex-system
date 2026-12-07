@@ -32,6 +32,8 @@ class Simulation:
         self._record()
 
     def observe(self):
+        # Curriculum: Lectures 2 and 6 use local neighbourhoods and a shared timestep.
+        # Read every outgoing message before any agent updates, allowing one hop per round.
         snapshots = [agent.outgoing_message for agent in self.agents]
         for agent in self.agents:
             incoming = [Message(neighbor, snapshots[neighbor])
@@ -41,10 +43,12 @@ class Simulation:
             self.message_bytes += sum(len(message.content.encode("utf-8")) for message in incoming)
 
     def update(self) -> dict:
+        # Curriculum: Lectures 2 and 6 stage all local decisions before committing them together.
         if self.iteration >= self.config.simulation_rounds:
             raise RuntimeError("Simulation communication budget exhausted")
         started = perf_counter()
         self.observe()                                   # 1. deliver old-state messages
+        # External: NumPy SeedSequence combines task, round and agent IDs for matched inference seeds.
         seeds = [int(np.random.SeedSequence([self.scenario.seed, self.iteration, agent.agent_id])
                      .generate_state(1)[0]) for agent in self.agents]
         staged = [agent.decide(seed) for agent, seed in zip(self.agents, seeds)]  # 2. all decide
@@ -66,6 +70,8 @@ class Simulation:
 
     def _record(self):
         """Snapshot S(t): states[i] is K_i(t), memories[i] is M_i(t), for agent i."""
+        # Curriculum: Lecture 6 distinguishes individual state from measurements of the full system.
+        # External: The evaluator records the project's exact-match and propagation diagnostics.
         states = [agent.knowledge.copy() for agent in self.agents]
         memories = [[snapshot.copy() for snapshot in agent.memory] for agent in self.agents]
         self.history.append({"iteration": self.iteration, "states": states,

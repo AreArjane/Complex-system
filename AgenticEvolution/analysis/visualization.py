@@ -13,6 +13,7 @@ os.environ.setdefault("MPLCONFIGDIR", "/tmp/agentic-evolution-matplotlib")
 
 def plot_experiment(rows, trajectories, evolution_rows, search_rows, topologies,
                     output_dir: Path, prefix: str, mode: str):
+    # External: Matplotlib and NetworkX render the project's measured network and accuracy figures.
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -25,6 +26,7 @@ def plot_experiment(rows, trajectories, evolution_rows, search_rows, topologies,
         fig.savefig(output_dir / f"{prefix}_{name}.png", dpi=180)
         plt.close(fig)
 
+    # Baseline: draw the fixed ring. Evolved: draw the first selected graph that differs from it.
     baseline_edges = AgentNetwork(topologies["baseline"]).get_edges()
     example = next((run for run in topologies["runs"]
                     if AgentNetwork(run["edges"]).get_edges() != baseline_edges), topologies["runs"][0])
@@ -112,6 +114,7 @@ def plot_experiment(rows, trajectories, evolution_rows, search_rows, topologies,
 
 def plot_network_diagnostics(rows: list[dict], destination: Path, mode="llm"):
     """Compare measured fidelity with exact reference scores without fitting a causal model."""
+    # External: This project figure puts exact reference fractions beside measured outcome rates.
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -184,6 +187,7 @@ def interactive_simulation(config, scenario, evolved_edges=None):
             fig.canvas.draw_idle()
             return
         mode = "llm" if mode_controls.value_selected == "LLM" else "deterministic"
+        # Baseline loads the ring by default. Evolved loads the selected network's saved edges.
         edges = evolved_edges if topology_controls.value_selected == "Evolved" else None
         client = LLMClient(config) if mode == "llm" else None
         state["simulation"] = Simulation(AgentNetwork(edges), scenario, config, mode, client)

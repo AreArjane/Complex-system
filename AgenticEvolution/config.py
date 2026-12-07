@@ -45,6 +45,8 @@ class Config:
 
     @property
     def message_budget(self) -> int:
+        # Curriculum: The supplied synthesis compares message volume under matched resource limits.
+        # Each undirected edge carries one message in each direction per round.
         return 2 * self.num_edges * self.simulation_rounds
 
     @property

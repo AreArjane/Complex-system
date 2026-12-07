@@ -28,6 +28,7 @@ def response_schema(max_chars: int) -> dict:
 
 
 def strict_json(text: str):
+    # External: Python's JSON object-pair hook lets the project reject duplicate field names.
     def unique_pairs(pairs):
         result = {}
         for key, value in pairs:
@@ -69,6 +70,8 @@ class LLMClient:
                 "prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()}
 
     def complete(self, context: dict, seed: int) -> Decision:
+        # External: Ollama's chat API defines the structured-output schema and token counters.
+        # Curriculum: Lecture 9 distinguishes this fixed-model inference call from the stateful harness.
         payload = {"model": self.config.model, "stream": False,
                    "messages": [{"role": "system", "content": SYSTEM_PROMPT},
                                 {"role": "user", "content": json.dumps(context, ensure_ascii=True)}],
@@ -96,5 +99,6 @@ class LLMClient:
             knowledge = validate_knowledge(parsed["knowledge"], self.config.field_size_limit)
             return Decision(knowledge, 1, input_tokens, output_tokens)
         except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as error:
+            # External: The project records one failed attempt. The agent keeps its previous state.
             return Decision(None, 1, input_tokens, output_tokens,
                             f"{type(error).__name__}: {error}")

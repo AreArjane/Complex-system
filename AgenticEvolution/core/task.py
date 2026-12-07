@@ -13,6 +13,7 @@ def empty_knowledge() -> dict[str, str | None]:
 
 def validate_knowledge(knowledge, max_chars: int = 64) -> dict[str, str | None]:
     """Check structure only; never compare an agent answer with hidden truth."""
+    # External: The project schema requires one bounded string or null per field.
     if not isinstance(knowledge, dict) or set(knowledge) != set(FIELDS):
         raise ValueError("Knowledge must contain exactly the six task fields")
     for value in knowledge.values():
@@ -40,6 +41,8 @@ class Scenario:
 
 
 def generate_scenarios(count: int, seed: int, prefix: str) -> list[Scenario]:
+    # Curriculum: The supplied synthesis proposes distributed-information tasks with known answers.
+    # External: The travel-record generator uses NumPy to sample values and permute field owners.
     rng = np.random.default_rng(seed)
     scenarios = []
     for index in range(count):

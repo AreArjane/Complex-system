@@ -45,7 +45,7 @@ python main.py --mode experiment --profile smoke --deterministic-reference
 python main.py --mode experiment --profile pilot
 python main.py --mode experiment --profile research          # 30 independent searches
 python main.py --mode visualize
-python main.py --mode visualize --topology-file results/data/llm_repeated_pilot_topologies.json
+python main.py --mode visualize --topology-file results/data/reproduction_seed42_topologies.json
 ```
 
 The graphical view requires a desktop Matplotlib backend. Initialise/reset, advance one iteration, and choose deterministic or LLM agents and baseline or saved evolved topology. Selecting LLM mode makes real local calls when stepping. If no evolved topology was loaded, the view explains how to provide one. Node accuracy is an evaluator overlay; agents cannot read it. Interactive LLM inference is synchronous and can temporarily occupy the window.
@@ -76,7 +76,7 @@ Other controls include `--seed`, `--rounds`, `--population`, `--generations`, `-
 ```bash
 python -m unittest discover -s tests -v
 OLLAMA_INTEGRATION=1 python -m unittest discover -s tests -p test_agent.py -v
-python -m analysis.audit --prefix llm_repeated_pilot
+python -m analysis.audit --prefix reproduction_seed42
 ```
 
 The default suite uses deterministic rules and mocked HTTP responses. The actual local inference test is explicitly skipped unless enabled. It checks the installed model rather than downloading one. Tests cover synchronous graph-distance propagation, private memory, local-only observations, hidden truth separation, graph mutation, parent inheritance, rank probabilities, elitism, budgets, exact fitness, failures, seeded repeatability, paired exports, full-state snapshot isolation and saved-experiment audit failures.
@@ -112,15 +112,15 @@ Use the same source, package versions, config, seed and Ollama model digest to r
 
 New manifests hash only `main.py`, `config.py`, and direct Python files in the four project packages and `tests/`. Virtual environments, third-party packages, results and unrelated files are excluded. New experiments automatically archive that exact source. Historical manifests and raw logs are retained unchanged, including `my_repeated_pilot`'s overly broad manifest. Historical pilot memory was not directly logged; the new logger does not retroactively invent it.
 
-**Global state is explicitly recorded as S(t)={(K_i(t), M_i(t))}.** `states[i]` contains agent i's knowledge and `memories[i]` contains its private memory, at iteration zero and after each update. A context used for decision t+1 is checked against S(t). Single deterministic/LLM runs now save a trajectory `.csv` beside the `.json`; the included `llm_simulation_seed43` demonstrates all three snapshots and all 12 actual Ollama contexts. See [the time indexing and reconstruction example](docs/theory.md#exported-global-state-st). The original pilot remains a historical knowledge-only measurement; the logging verification is separate from its experimental results.
+**Global state is explicitly recorded as S(t)={(K_i(t), M_i(t))}.** `states[i]` contains agent i's knowledge and `memories[i]` contains its private memory at iteration zero and after each update. A context used for decision t+1 is checked against S(t). Single runs save a trajectory CSV beside the JSON result. The included `llm_simulation_seed102` demonstrates three snapshots and twelve actual Ollama contexts. [Time indexing and reconstruction example](docs/theory.md#exported-global-state-st)
 
 Check metadata `status` before interpreting a run. An interrupted/failed run is not a completed study. Inference failures preserve prior states and receive their resulting score; known token totals exclude unreported counts, and `token_unknown_calls` identifies that limitation. No failed call is replaced by a deterministic decision. No significance claim is made by the analysis.
 
-## Included measured pilot
+## Original measured pilot and reproduction
 
 The completed `llm_repeated_pilot` uses installed `qwen2.5:1.5b`, three independent searches and three common held-out tasks per search. It made 396 actual decisions with no response failures and took about 6.6 minutes. Mean final held-out accuracy was **50.0% for the ring and 50.9% for search-selected networks**. The mean paired change was **+0.93 percentage points**, with **3.34 percentage points SD across the three run means**. Run-level changes were 0.00, +4.63 and −1.85 percentage points. This mixed, small pilot does not establish an improvement or statistical significance. The larger supplied pilot and research profiles have not been run.
 
-See `results/data/llm_repeated_pilot_summary.json` and [the measured-results discussion](docs/methodology.md#completed-pilot-results). Seven matching figures are included. A final exact-integer scoring guard removes machine-precision tie differences; the saved replay audit confirms all 15 candidate topologies and the three selected graphs in this pilot remain unchanged. Raw launch observations and hash-verified source snapshots are preserved.
+The exact-count replay confirms the same 15 evaluated topologies and three selected graphs. The original launch observations and source snapshot are in Git commit `7f8f63d`. The checked-out `reproduction_seed42` repeats the same seeded experiment and reproduces its paired accuracy changes. [Original results archive](https://github.com/AreArjane/Complex-system/tree/7f8f63d4cee6888736634ff2b99f6a43671b3812/AgenticEvolution/results) · [Reproduction summary](results/data/reproduction_seed42_summary.json) · [Methods and results](docs/methodology.md#completed-pilot-results)
 
 Use **`llm_repeated_pilot` as the citable experimental prefix**. The separate `my_repeated_pilot` is a rerun of the same seeded design, not three additional independent searches. The report and audit use reference fractions **5/6** for the ring and runs one/three and **8/9** for run two, avoiding misleading last-bit differences in old decimal exports.
 
@@ -128,9 +128,11 @@ Across independent run means, ring outcomes are 50.00% correct, 34.26% incorrect
 
 The joined network analysis quotes deterministic reconstruction as **5/6** for the ring and selected runs one/three and **8/9** for selected run two. It separates structural reachability from wrong and missing reachable values. State-transition counts show no correct-to-wrong or correct-to-missing changes in this pilot; wrong entries first appear when previously null fields are filled. This sharpens the error interpretation without changing the original measurements.
 
-The code now stores and exports an actual `AgentNetwork.adjacency_matrix`, and uses it for neighbour lookup and reachability. Collective reconstruction is measured; nontrivial emergence and agent-driven network self-organisation are not established. Graphs are externally selected and fixed during a run. See [the explicit concept/evidence distinction](docs/theory.md#micro-macro-and-collective-behaviour) and [the network analysis](results/data/llm_repeated_pilot_network_analysis.csv).
+The code stores and exports `AgentNetwork.adjacency_matrix` and uses it for neighbour lookup and reachability. Collective reconstruction is measured on a graph chosen outside the run. The evidence for emergence and self-organisation is discussed in the theory notes. [Theory](docs/theory.md#micro-macro-and-collective-behaviour) · [Network analysis of the seed-42 reproduction](results/data/reproduction_seed42_network_analysis.csv)
 
 ## Study the mechanisms
+
+Source comments marked `# Curriculum:` name the relevant lecture or part of the supplied synthesis. `# External:` identifies a method, tool or project-specific implementation detail outside that material. The `# Baseline` and `# Evolved` comments follow the fixed ring and search-selected topology through construction, evaluation and display.
 
 - [Theory](docs/theory.md): equations, curriculum concepts and reference propagation.
 - [Architecture](docs/architecture.md): class responsibilities and lifecycle diagrams.

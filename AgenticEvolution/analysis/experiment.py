@@ -23,6 +23,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 def source_manifest(root: Path) -> dict[str, str]:
     """Hash the explicit project modules and tests, excluding environments and outputs."""
+    # External: The project uses SHA-256 and an explicit source list to record launch provenance.
     paths = [root / name for name in ("main.py", "config.py")]
     for package in ("agents", "core", "evolution", "analysis", "tests"):
         paths.extend((root / package).glob("*.py"))
@@ -54,6 +55,7 @@ def scalar_row(result: dict) -> dict:
 
 def trajectory_rows(result: dict, run: int, condition: str) -> list[dict]:
     """Export complete S(t) and the local contexts used to reach that recorded step."""
+    # External: This export pairs the project's complete state snapshot with the decisions that produced it.
     return [{"run": run, "condition": condition, "scenario_id": result["scenario_id"], **step,
              "decision_contexts": [{"agent": decision["agent"], "context": decision["context"]}
                                    for decision in result["decisions"]
@@ -107,11 +109,14 @@ def run_experiment(config: Config, mode="llm", profile="pilot", output_prefix: s
     write_json(path("source.json"), {"purpose": "Exact project source at experiment launch", "files": source_files})
     metadata["source_archive"] = path("source.json").name
     write_json(path("metadata.json"), metadata)
+    # Curriculum: The supplied synthesis recommends repeated trials with matched test tasks.
+    # External: The project uses separate NumPy seed domains for search, evaluation and ordering.
     held_seed = int(np.random.SeedSequence([config.random_seed, 2000]).generate_state(1)[0])
     held_out = generate_scenarios(config.test_scenarios, held_seed, "held-out")
     scenario_record = {"held_out": [scenario.to_dict() for scenario in held_out], "search": []}
     write_json(path("scenarios.json"), scenario_record)
     rows, trajectories, evolution_rows, search_rows, references = [], [], [], [], []
+    # Baseline (fixed ring): every run uses the same six-node ring as its control.
     topologies = {"baseline": AgentNetwork().get_edges(), "runs": []}
     search_results, evaluation_results = [], []
     started = perf_counter()
@@ -134,6 +139,7 @@ def run_experiment(config: Config, mode="llm", profile="pilot", output_prefix: s
                 evaluator = FitnessEvaluator(search_scenarios, config, mode, llm)
                 algorithm = EvolutionaryAlgorithm(config, evaluator, evolution_seed)
                 print(f"Run {run + 1}/{config.evolution_runs}: evolving on {len(search_scenarios)} search tasks", flush=True)
+                # Evolved: freeze the winning graph from this independent search before evaluation.
                 best = algorithm.run()
                 network = best.network()
                 topologies["runs"].append({"run": run, "edges": best.genotype, "search_fitness": best.fitness,
@@ -148,13 +154,15 @@ def run_experiment(config: Config, mode="llm", profile="pilot", output_prefix: s
                     for result in evaluation["results"]:
                         search_results.append(result)
                         record("search", run, "candidate", result, evaluation["evaluation_id"])
-                # Selection is finished before any held-out task is used below.
+                # External: The project randomises the order of the two conditions within every test pair.
                 order_rng = np.random.default_rng(np.random.SeedSequence([config.random_seed, 4000, run]))
                 for scenario in held_out:
                     order = ["baseline", "evolved"]
                     if order_rng.integers(2):
                         order.reverse()
                     for position, condition in enumerate(order):
+                        # Baseline: a fresh copy of the fixed ring. Evolved: the graph selected above.
+                        # Both receive the same held-out task, agent rule and round budget.
                         graph = AgentNetwork() if condition == "baseline" else network
                         result = Simulation(graph, scenario, config, mode, llm).run()
                         assert result["messages"] == config.message_budget

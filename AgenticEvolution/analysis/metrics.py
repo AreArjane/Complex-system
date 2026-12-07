@@ -6,6 +6,8 @@ from core.task import FIELDS
 
 
 def reconstruction_metrics(states: list[dict], truth: dict) -> dict:
+    # Curriculum: The supplied synthesis measures accuracy against known outcomes.
+    # External: The project scores each field as exact-match correct, incorrect or missing.
     correct_counts, incorrect, missing = [], 0, 0
     for state in states:
         correct_counts.append(sum(state[field] == truth[field] for field in FIELDS))
@@ -25,6 +27,8 @@ def propagation_metrics(states, truth, assignments, network, iteration, previous
     Reachability assumes faithful, untruncated propagation. It is a structural reference,
     not an LLM accuracy ceiling: an agent can guess a correct value outside its reach.
     """
+    # External: The project maps fields to their original owners and crosses matrix reachability
+    # with correct, incorrect and missing values. Adjacent snapshots identify state transitions.
     if len(states) != len(network.node_order) or tuple(sorted(assignments)) != tuple(sorted(FIELDS)):
         raise ValueError("Each node must own one unique task field")
     owners = [assignments.index(field) for field in FIELDS]
@@ -56,6 +60,8 @@ def propagation_metrics(states, truth, assignments, network, iteration, previous
 
 def network_diagnostics(records: list[dict], scenarios: dict, rounds: int) -> list[dict]:
     """Join graph structure, exact reference fractions and measured errors per search/condition."""
+    # External: Project-specific analysis joins the fixed ring and selected graph's held-out results
+    # with exact Fraction scores and observed error transitions from the saved records.
     from core.network import AgentNetwork
 
     rows = []
@@ -99,6 +105,8 @@ def network_diagnostics(records: list[dict], scenarios: dict, rounds: int) -> li
 
 
 def describe(values) -> dict:
+    # Curriculum: The supplied synthesis recommends reporting means and variation across runs.
+    # External: NumPy computes sample SD with ddof=1, which uses n−1 in the denominator.
     values = list(values)
     return {"n": len(values), "mean": float(np.mean(values)) if values else None,
             "sd": float(np.std(values, ddof=1)) if len(values) > 1 else None}
@@ -121,6 +129,9 @@ def condition_metrics(rows: list[dict]) -> dict:
 
 
 def paired_summary(rows: list[dict]) -> dict:
+    # Curriculum: The supplied synthesis recommends matching scenarios across conditions.
+    # External: This project subtracts ring from selected accuracy within each task and
+    # separately summarises task variation and variation across independent search means.
     pairs = {}
     for row in rows:
         pair = pairs.setdefault((row["run"], row["scenario_id"]), {})

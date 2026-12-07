@@ -28,6 +28,7 @@ class Decision:
 
 def bounded_message(knowledge: dict, config: Config) -> str:
     """Send complete JSON; omit overflowing facts in fixed field order, without truncating values."""
+    # External: The project byte-limit rule keeps or omits complete fields in schema order.
     visible = empty_knowledge()
     encode = lambda values: json.dumps({"knowledge": values}, separators=(",", ":"), ensure_ascii=True)
     for field in FIELDS:
@@ -39,6 +40,8 @@ def bounded_message(knowledge: dict, config: Config) -> str:
 
 class Agent:
     """One private state and memory, transitioned by a local rule or the shared LLM."""
+
+    # Curriculum: Lectures 6 and 9 cover private agent state and the observe–decide–act–update harness.
 
     def __init__(self, agent_id: int, private_information: dict[str, str],
                  neighbors: list[int], config: Config, mode: str = "deterministic", llm=None):
@@ -84,7 +87,8 @@ class Agent:
             decision = self.llm.complete(context, seed)
             decision.context = context
             return decision
-        # Reference control: preserve own values; fill unknowns in sender order.
+        # External: The deterministic reference uses a project-specific merge rule.
+        # Keep existing values and fill unknown fields in ascending sender order.
         knowledge = self.knowledge.copy()
         for message in sorted(self.incoming_messages, key=lambda item: item.sender):
             for field, value in json.loads(message.content)["knowledge"].items():
@@ -110,6 +114,7 @@ class Agent:
         if action.error is not None:
             self.failures.append(action.error)
         else:
+            # External: The project keeps a bounded list of earlier valid knowledge snapshots.
             if self.config.memory_limit:
                 self.memory.append(self.knowledge.copy())
                 self.memory = self.memory[-self.config.memory_limit:]

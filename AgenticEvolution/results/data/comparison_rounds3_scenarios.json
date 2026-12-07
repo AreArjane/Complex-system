@@ -88,6 +88,60 @@
           ]
         }
       ]
+    },
+    {
+      "run": 1,
+      "search_seed": 1986966100,
+      "evolution_seed": 3426758711,
+      "scenarios": [
+        {
+          "scenario_id": "search-1-000",
+          "seed": 2036380077,
+          "truth": {
+            "destination": "Halden",
+            "departure_day": "Monday",
+            "transport": "Ferry",
+            "departure_time": "07:30",
+            "platform": "6",
+            "reference_code": "X3188"
+          },
+          "assignments": [
+            "departure_time",
+            "destination",
+            "platform",
+            "reference_code",
+            "transport",
+            "departure_day"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "search_seed": 3221595973,
+      "evolution_seed": 331795945,
+      "scenarios": [
+        {
+          "scenario_id": "search-2-000",
+          "seed": 1924613863,
+          "truth": {
+            "destination": "Moss",
+            "departure_day": "Monday",
+            "transport": "Bus",
+            "departure_time": "16:00",
+            "platform": "7",
+            "reference_code": "W5447"
+          },
+          "assignments": [
+            "reference_code",
+            "transport",
+            "departure_time",
+            "platform",
+            "destination",
+            "departure_day"
+          ]
+        }
+      ]
     }
   ]
 }

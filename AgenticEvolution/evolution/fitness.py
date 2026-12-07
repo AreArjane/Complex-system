@@ -14,9 +14,11 @@ class FitnessEvaluator:
         self.evaluations: list[dict] = []
 
     def evaluate(self, network) -> float:
+        # Curriculum: Lecture 7 evaluates candidate fitness on predefined tasks.
         results = [Simulation(network, scenario, self.config, self.mode, self.llm).run()
                    for scenario in self.scenarios]
-        # Exact integer tally avoids floating-point tie breaks between equal reconstructions.
+        # External: Project-specific fitness counts exact correct fields across search tasks.
+        # Accumulating integers before division preserves ties between equal reconstructions.
         fitness = sum(result["correct_fields"] for result in results) / sum(
             result["scored_fields"] for result in results)
         assert 0.0 <= fitness <= 1.0

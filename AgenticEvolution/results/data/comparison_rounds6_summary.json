@@ -1,0 +1,283 @@
+{
+  "per_run": [
+    {
+      "run": 0,
+      "baseline_across_scenarios": {
+        "n": 3,
+        "mean": 0.5370370370370371,
+        "sd": 0.03207501495497923
+      },
+      "evolved_across_scenarios": {
+        "n": 3,
+        "mean": 0.5370370370370371,
+        "sd": 0.03207501495497923
+      },
+      "paired_difference_across_scenarios": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "run": 1,
+      "baseline_across_scenarios": {
+        "n": 3,
+        "mean": 0.5370370370370371,
+        "sd": 0.03207501495497923
+      },
+      "evolved_across_scenarios": {
+        "n": 3,
+        "mean": 0.5462962962962963,
+        "sd": 0.13981174880131017
+      },
+      "paired_difference_across_scenarios": {
+        "n": 3,
+        "mean": 0.009259259259259245,
+        "sd": 0.11564811108145177
+      }
+    },
+    {
+      "run": 2,
+      "baseline_across_scenarios": {
+        "n": 3,
+        "mean": 0.5370370370370371,
+        "sd": 0.03207501495497923
+      },
+      "evolved_across_scenarios": {
+        "n": 3,
+        "mean": 0.5833333333333334,
+        "sd": 0.10015420209622192
+      },
+      "paired_difference_across_scenarios": {
+        "n": 3,
+        "mean": 0.04629629629629628,
+        "sd": 0.06990587440065507
+      }
+    }
+  ],
+  "condition_metrics": {
+    "baseline": {
+      "accuracy": {
+        "per_run": [
+          {
+            "run": 0,
+            "n": 3,
+            "mean": 0.5370370370370371,
+            "sd": 0.03207501495497923
+          },
+          {
+            "run": 1,
+            "n": 3,
+            "mean": 0.5370370370370371,
+            "sd": 0.03207501495497923
+          },
+          {
+            "run": 2,
+            "n": 3,
+            "mean": 0.5370370370370371,
+            "sd": 0.03207501495497923
+          }
+        ],
+        "run_means": {
+          "n": 3,
+          "mean": 0.5370370370370371,
+          "sd": 0.0
+        }
+      },
+      "incorrect_rate": {
+        "per_run": [
+          {
+            "run": 0,
+            "n": 3,
+            "mean": 0.35185185185185186,
+            "sd": 0.042431256434776285
+          },
+          {
+            "run": 1,
+            "n": 3,
+            "mean": 0.35185185185185186,
+            "sd": 0.042431256434776285
+          },
+          {
+            "run": 2,
+            "n": 3,
+            "mean": 0.35185185185185186,
+            "sd": 0.042431256434776285
+          }
+        ],
+        "run_means": {
+          "n": 3,
+          "mean": 0.35185185185185186,
+          "sd": 0.0
+        }
+      },
+      "missing_rate": {
+        "per_run": [
+          {
+            "run": 0,
+            "n": 3,
+            "mean": 0.11111111111111112,
+            "sd": 0.04811252243246882
+          },
+          {
+            "run": 1,
+            "n": 3,
+            "mean": 0.11111111111111112,
+            "sd": 0.04811252243246882
+          },
+          {
+            "run": 2,
+            "n": 3,
+            "mean": 0.11111111111111112,
+            "sd": 0.04811252243246882
+          }
+        ],
+        "run_means": {
+          "n": 3,
+          "mean": 0.11111111111111112,
+          "sd": 0.0
+        }
+      }
+    },
+    "evolved": {
+      "accuracy": {
+        "per_run": [
+          {
+            "run": 0,
+            "n": 3,
+            "mean": 0.5370370370370371,
+            "sd": 0.03207501495497923
+          },
+          {
+            "run": 1,
+            "n": 3,
+            "mean": 0.5462962962962963,
+            "sd": 0.13981174880131017
+          },
+          {
+            "run": 2,
+            "n": 3,
+            "mean": 0.5833333333333334,
+            "sd": 0.10015420209622192
+          }
+        ],
+        "run_means": {
+          "n": 3,
+          "mean": 0.5555555555555557,
+          "sd": 0.02449769732467214
+        }
+      },
+      "incorrect_rate": {
+        "per_run": [
+          {
+            "run": 0,
+            "n": 3,
+            "mean": 0.35185185185185186,
+            "sd": 0.042431256434776285
+          },
+          {
+            "run": 1,
+            "n": 3,
+            "mean": 0.36111111111111116,
+            "sd": 0.10015420209622192
+          },
+          {
+            "run": 2,
+            "n": 3,
+            "mean": 0.3333333333333333,
+            "sd": 0.15466012118972283
+          }
+        ],
+        "run_means": {
+          "n": 3,
+          "mean": 0.3487654320987654,
+          "sd": 0.014143752144925465
+        }
+      },
+      "missing_rate": {
+        "per_run": [
+          {
+            "run": 0,
+            "n": 3,
+            "mean": 0.11111111111111112,
+            "sd": 0.04811252243246882
+          },
+          {
+            "run": 1,
+            "n": 3,
+            "mean": 0.0925925925925926,
+            "sd": 0.057824055540725915
+          },
+          {
+            "run": 2,
+            "n": 3,
+            "mean": 0.08333333333333333,
+            "sd": 0.05555555555555556
+          }
+        ],
+        "run_means": {
+          "n": 3,
+          "mean": 0.09567901234567901,
+          "sd": 0.014143752144925437
+        }
+      }
+    }
+  },
+  "baseline_run_means": {
+    "n": 3,
+    "mean": 0.5370370370370371,
+    "sd": 0.0
+  },
+  "evolved_run_means": {
+    "n": 3,
+    "mean": 0.5555555555555557,
+    "sd": 0.02449769732467214
+  },
+  "paired_difference_run_means": {
+    "n": 3,
+    "mean": 0.018518518518518507,
+    "sd": 0.02449769732467213
+  },
+  "interpretation": "SDs within runs describe task variation. SD of run means describes independent searches; repeated tasks are not independent searches. No significance test performed.",
+  "mode": "llm",
+  "profile": "smoke",
+  "independent_searches": 3,
+  "held_out_tasks_per_search": 3,
+  "search_cost": {
+    "messages": 1080,
+    "message_bytes": 158512,
+    "llm_calls": 540,
+    "input_tokens": 193067,
+    "output_tokens": 32823,
+    "token_unknown_calls": 0,
+    "failures": 0,
+    "elapsed_seconds": 534.5764878774062,
+    "simulations": 15
+  },
+  "held_out_cost": {
+    "messages": 1296,
+    "message_bytes": 190483,
+    "llm_calls": 648,
+    "input_tokens": 230852,
+    "output_tokens": 39190,
+    "token_unknown_calls": 0,
+    "failures": 0,
+    "elapsed_seconds": 624.0716383317485,
+    "simulations": 18
+  },
+  "full_reconstruction": {
+    "baseline": {
+      "achieved_at_any_iteration": 0,
+      "complete_at_final_iteration": 0,
+      "not_achieved": 9,
+      "note": "Null first_complete_iteration is a censored non-completion, not zero rounds."
+    },
+    "evolved": {
+      "achieved_at_any_iteration": 0,
+      "complete_at_final_iteration": 0,
+      "not_achieved": 9,
+      "note": "Null first_complete_iteration is a censored non-completion, not zero rounds."
+    }
+  },
+  "wall_seconds": 1159.653969625011
+}

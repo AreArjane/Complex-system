@@ -1,6 +1,6 @@
 """Re-run pilot validation from saved observations, without new LLM calls.
 
-Run: python -m analysis.audit --prefix llm_repeated_pilot
+Run: python -m analysis.audit --prefix reproduction_seed42
 Original experiment files are read only; derived checks go to *_audit.json.
 """
 
@@ -35,6 +35,8 @@ def same_number(actual, expected, label):
 
 class RecordedFitnessEvaluator:
     """Replay candidate scores from recorded states and reject a changed search trajectory."""
+
+    # External: The project replays search fitness from saved states, with no inference required.
 
     def __init__(self, evaluations: list[list[dict]], truths: dict[str, dict]):
         self.recorded = evaluations
@@ -101,6 +103,7 @@ def validate_simulation(result: dict, scenario: Scenario, config: Config):
 
 def validate_global_state(result: dict, config: Config):
     """Check logged S(t) and the actual LLM inputs against the local memory rule."""
+    # External: The project audit reconstructs local contexts from the prior global state and graph.
     history = result["history"]
     memory_logged = ["memories" in step for step in history]
     if any(memory_logged):
@@ -248,7 +251,7 @@ def audit_experiment(prefix: str, data_dir: Path | None = None) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--prefix", default="llm_repeated_pilot")
+    parser.add_argument("--prefix", default="reproduction_seed42")
     args = parser.parse_args()
     audit = audit_experiment(args.prefix)
     data_dir = PROJECT_ROOT / "results/data"

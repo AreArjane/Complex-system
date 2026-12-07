@@ -15,12 +15,16 @@ class AgentNetwork:
     def initialize(self, edges=None):
         self.graph.clear()
         self.graph.add_nodes_from(range(6))
+        # Baseline (fixed ring): with no edge list, connect 0–1–2–3–4–5–0.
+        # Evolved: an explicit edge list comes from a search candidate or a selected graph.
         supplied = list(edges) if edges is not None else [(i, (i + 1) % 6) for i in range(6)]
         canonical = [tuple(sorted(edge)) for edge in supplied]
         if len(canonical) != len(set(canonical)):
             raise ValueError("Duplicate edges are not allowed")
         self.graph.add_edges_from(canonical)
         self.node_order = tuple(range(6))
+        # Curriculum: Lecture 5 covers adjacency matrices and graph neighbourhoods.
+        # External: NetworkX builds the binary array with an explicit node order.
         self.adjacency_matrix = nx.to_numpy_array(self.graph, nodelist=self.node_order,
                                                  dtype=np.int64, weight=None)
         self.adjacency_matrix.setflags(write=False)
@@ -42,6 +46,9 @@ class AgentNetwork:
 
     def reachability(self, rounds: int) -> np.ndarray:
         """Ordered node pairs reachable in at most t hops, including each node itself."""
+        # Curriculum: Lectures 2 and 5 connect synchronous propagation to paths on a graph.
+        # External: This project uses Boolean matrix propagation with I + A to count pairs
+        # within a fixed number of rounds. The identity keeps already reachable pairs.
         if rounds < 0:
             raise ValueError("Reachability rounds must be nonnegative")
         reachable = np.eye(len(self.node_order), dtype=bool)
@@ -59,10 +66,12 @@ class AgentNetwork:
 
     def rewire(self, rng: np.random.Generator | None = None):
         """Rejection sampling of one removed edge and one formerly absent edge."""
+        # Curriculum: Lectures 5 and 7 cover changes to network links and mutation.
         rng = rng if rng is not None else np.random.default_rng()
         edges = self.get_edges()
         absent = sorted(set(combinations(range(6), 2)) - set(edges))
-        # Shuffling all proposals is finite and equivalent to uniform valid proposals.
+        # External: Shuffle the finite set of edge replacements and accept the first
+        # connected graph. This project uses this rule to preserve six edges and connectivity.
         proposals = [(removed, added) for removed in edges for added in absent]
         for index in rng.permutation(len(proposals)):
             removed, added = proposals[int(index)]
@@ -74,6 +83,8 @@ class AgentNetwork:
         raise RuntimeError("No valid rewiring exists")
 
     def measurements(self) -> dict:
+        # Curriculum: Lecture 5 covers density, degree, paths, clustering and centrality.
+        # External: NetworkX provides the implementations used for these measures.
         graph = self.graph
         return {"nodes": len(graph), "edges": graph.number_of_edges(),
                 "node_order": list(self.node_order), "adjacency_matrix": self.adjacency_matrix.tolist(),
